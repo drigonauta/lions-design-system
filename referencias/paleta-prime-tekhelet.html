@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEKHELET — paleta prime única — Lions Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#010509; --abyss:#020814; --midnight:#050B26; --surface:#0A1330; --surface-2:#101B42;
+  --blue-100:#DBE6FF; --blue-200:#B8CDFF; --blue-300:#85A9FF; --blue-400:#2969FF;
+  --blue-500:#0038B8; --blue-600:#002F9E; --blue-700:#002885; --blue-800:#00206B; --blue-900:#001852;
+  --platinum-bright:#F5F3EE; --platinum:#E5E4E2; --silver:#C0C0C0; --steel:#8E9199; --graphite:#4A4F58;
+  --hairline:rgba(229,228,226,.12); --hairline-strong:rgba(229,228,226,.22); --hairline-blue:rgba(41,105,255,.24);
+  --success:#25D366; --warning:#F5C518; --danger:#DC2626;
+  --metal:linear-gradient(135deg,#F5F3EE 0%,#E5E4E2 34%,#A9ADB4 68%,#E5E4E2 100%);
+  --sapphire:linear-gradient(135deg,#2969FF 0%,#0038B8 46%,#001852 100%);
+  --veil:radial-gradient(ellipse 120% 80% at 50% 0%,rgba(41,105,255,.16) 0%,transparent 62%);
+  --glow-rule:linear-gradient(90deg,transparent 0%,rgba(41,105,255,.55) 50%,transparent 100%);
+  --f-display:'Jost','Futura','Avenir Next',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --lift-1:0 1px 0 rgba(255,255,255,.05) inset,0 8px 24px rgba(0,0,0,.5);
+  --lift-2:0 1px 0 rgba(255,255,255,.07) inset,0 24px 64px -24px rgba(0,0,0,.75);
+  --glow:0 0 0 1px rgba(41,105,255,.25),0 12px 48px -18px rgba(41,105,255,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);background-image:var(--veil);background-repeat:no-repeat;
+  background-size:100% 900px;color:var(--platinum-bright);font-family:var(--f-body);font-size:16px;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+section{padding:112px 0;border-bottom:1px solid var(--hairline)}
+section:last-of-type{border-bottom:0}
+
+.kicker{font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--blue-400);margin:0 0 18px}
+h2{font-family:var(--f-display);font-weight:300;font-size:clamp(24px,2.8vw,34px);
+  letter-spacing:.02em;margin:0 0 10px;line-height:1.25}
+.lede{color:var(--steel);font-size:18px;max-width:62ch;margin:0 0 40px;line-height:1.7}
+p{max-width:66ch;color:var(--steel);margin:0 0 16px}
+p strong{color:var(--platinum-bright);font-weight:500}
+.rule{height:1px;border:0;background:var(--glow-rule);margin:0}
+
+/* ---------- capa ---------- */
+.capa{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 96px;border-bottom:1px solid var(--hairline)}
+.marca{display:flex;align-items:center;gap:14px;margin-bottom:auto}
+.marca-sigla{width:38px;height:38px;border-radius:4px;background:var(--sapphire);
+  display:grid;place-items:center;font-family:var(--f-display);font-weight:500;font-size:19px;color:#fff}
+.marca-nome{font-family:var(--f-display);font-weight:300;font-size:14px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--platinum)}
+.wordmark{font-family:var(--f-display);font-weight:200;font-size:clamp(56px,11vw,148px);
+  line-height:.95;letter-spacing:.16em;text-transform:uppercase;margin:56px 0 0;
+  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark-sub{font-family:var(--f-display);font-weight:200;font-size:clamp(18px,2.2vw,26px);
+  letter-spacing:.28em;text-transform:uppercase;color:var(--blue-300);margin:22px 0 0}
+.capa-texto{max-width:56ch;margin:44px 0 0;color:var(--steel);font-size:18px;line-height:1.8}
+.capa-texto em{font-style:normal;color:var(--platinum-bright)}
+.capa-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:48px;font-family:var(--f-mono);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.capa-meta span{color:var(--steel)}
+
+/* ---------- swatches ---------- */
+.rampa{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:0 0 12px;border-radius:6px;overflow:hidden}
+.rampa div{aspect-ratio:1/1.35;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;line-height:1.6}
+.rampa div b{display:block;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.rampa div i{font-style:normal;opacity:.55}
+.rampa9{grid-template-columns:repeat(9,1fr)}
+.rampa9 div{aspect-ratio:1/2.1;padding:10px 8px;font-size:9px}
+.rampa5{grid-template-columns:repeat(5,1fr)}
+
+/* ---------- tipografia demo ---------- */
+.tipo-demo{border:1px solid var(--hairline);border-radius:10px;padding:56px 48px;background:var(--surface);box-shadow:var(--lift-1)}
+.t-d1{font-family:var(--f-display);font-weight:200;font-size:clamp(38px,5.4vw,72px);line-height:1.05;
+  letter-spacing:-.02em;margin:0 0 8px;color:var(--platinum-bright)}
+.t-d2{font-family:var(--f-display);font-weight:300;font-size:clamp(24px,2.8vw,34px);letter-spacing:.02em;margin:34px 0 6px}
+.t-body{color:var(--steel);max-width:64ch;margin:14px 0 0}
+.t-mono{font-family:var(--f-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-400);margin:0 0 20px}
+.t-nota{font-family:var(--f-mono);font-size:11px;color:var(--graphite);margin-top:34px;letter-spacing:.04em}
+
+/* ---------- grade de componentes ---------- */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:8px;padding:40px;
+  box-shadow:var(--lift-1);transition:border-color .38s var(--ease),box-shadow .38s var(--ease)}
+.card:hover{border-color:var(--hairline-blue);box-shadow:var(--lift-2)}
+.card-noble{background:var(--blue-900);border-color:var(--hairline-blue)}
+.card h3{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.02em;margin:0 0 10px;color:var(--platinum-bright)}
+.card p{font-size:14.5px;margin:0}
+
+.btn{font-family:var(--f-display);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  padding:14px 30px;border-radius:4px;border:1px solid transparent;cursor:pointer;transition:all .38s var(--ease)}
+.btn-primary{background:var(--blue-500);color:var(--platinum-bright)}
+.btn-primary:hover{background:var(--blue-600);box-shadow:var(--glow)}
+.btn-metal{background:var(--metal);color:var(--abyss)}
+.btn-metal:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--platinum);border-color:var(--hairline-strong)}
+.btn-ghost:hover{border-color:var(--blue-400);color:var(--blue-200)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(41,105,255,.38)}
+.btn-linha{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+.selo{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--platinum);border:1px solid var(--hairline-strong);
+  border-radius:999px;padding:6px 14px}
+.selo-dot{width:5px;height:5px;border-radius:999px;background:var(--success)}
+
+.campo{width:100%;background:var(--void);border:1px solid var(--hairline);border-radius:4px;padding:14px 16px;
+  color:var(--platinum-bright);font-family:var(--f-body);font-size:15px;transition:all .22s var(--ease)}
+.campo::placeholder{color:var(--graphite)}
+.campo:focus{outline:none;border-color:var(--blue-400);box-shadow:0 0 0 3px rgba(41,105,255,.38)}
+.rot{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--steel);margin:0 0 9px}
+
+.kpi{background:var(--surface);border:1px solid var(--hairline);border-radius:8px;padding:34px 32px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--glow-rule)}
+.kpi-num{font-family:var(--f-display);font-weight:200;font-size:clamp(38px,4.6vw,58px);line-height:1;
+  letter-spacing:-.02em;color:var(--platinum-bright);margin:0}
+.kpi-num small{font-size:.42em;color:var(--steel);font-weight:300;letter-spacing:.02em}
+.kpi-rot{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin:14px 0 0}
+.kpi-delta{font-family:var(--f-mono);font-size:11px;color:var(--success);margin-top:8px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-400);
+  text-align:left;padding:12px 14px;border-bottom:1px solid var(--hairline-strong);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--hairline);color:var(--steel);vertical-align:middle}
+td.forte{color:var(--platinum-bright)}
+td.mono{font-family:var(--f-mono);font-size:12.5px}
+tbody tr{transition:background .22s var(--ease)}
+tbody tr:hover td{background:var(--surface-2)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px}
+.pill-ok{background:rgba(37,211,102,.12);color:var(--success);border:1px solid rgba(37,211,102,.3)}
+.pill-no{background:rgba(220,38,38,.14);color:#F5B5B5;border:1px solid rgba(220,38,38,.4)}
+.pill-mid{background:rgba(245,197,24,.12);color:var(--warning);border:1px solid rgba(245,197,24,.3)}
+
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:9px;
+  border:1px solid rgba(255,255,255,.14)}
+
+/* ---------- faz / nao faz ---------- */
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.lista{border:1px solid var(--hairline);border-radius:8px;padding:34px 32px;background:var(--surface)}
+.lista.mau{border-color:rgba(220,38,38,.28)}
+.lista h4{font-family:var(--f-display);font-weight:400;font-size:15px;letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 18px;color:var(--platinum)}
+.lista.mau h4{color:#F5B5B5}
+.lista ul{margin:0;padding:0;list-style:none}
+.lista li{position:relative;padding-left:22px;margin-bottom:13px;font-size:14.5px;color:var(--steel);line-height:1.65}
+.lista li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:1px;background:var(--blue-400)}
+.lista.mau li::before{background:var(--danger)}
+
+/* ---------- exemplo de peça ---------- */
+.mock{border:1px solid var(--hairline);border-radius:12px;overflow:hidden;background:var(--midnight);box-shadow:var(--lift-2)}
+.mock-topo{padding:14px 22px;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;
+  align-items:center;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+.mock-corpo{padding:72px 56px}
+.mock-classe{font-family:var(--f-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--danger);border:1px solid rgba(220,38,38,.4);border-radius:2px;padding:5px 12px;display:inline-block}
+.mock-titulo{font-family:var(--f-display);font-weight:200;font-size:clamp(32px,4.4vw,56px);line-height:1.06;
+  letter-spacing:-.01em;margin:30px 0 0;color:var(--platinum-bright)}
+.mock-sub{font-family:var(--f-display);font-weight:300;font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue-300);margin:18px 0 0}
+.mock-linha{display:flex;gap:44px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid var(--hairline)}
+.mock-linha div{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--graphite)}
+.mock-linha div b{display:block;color:var(--platinum);font-weight:400;margin-top:5px;letter-spacing:.06em}
+
+footer{padding:72px 0 88px}
+.assinatura{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--graphite)}
+.assinatura .marca-fim{font-family:var(--f-display);font-weight:300;letter-spacing:.18em;color:var(--blue-300);font-size:12px}
+
+@media (max-width:820px){
+  .wrap{padding:0 24px}
+  section{padding:76px 0}
+  .rampa{grid-template-columns:repeat(3,1fr)}
+  .rampa9{grid-template-columns:repeat(5,1fr)}
+  .dupla{grid-template-columns:1fr}
+  .mock-corpo{padding:44px 28px}
+  .tipo-demo{padding:36px 26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<div class="wrap">
+  <header class="capa">
+    <div class="marca">
+      <span class="marca-sigla">L</span>
+      <span class="marca-nome">Lions Intelligence</span>
+    </div>
+
+    <p class="kicker" style="margin-top:60px">paleta prime única · v1.0 · 26.07.2026</p>
+    <h1 class="wordmark">Tekhelet</h1>
+    <p class="wordmark-sub">o azul e a platina</p>
+
+    <p class="capa-texto">
+      tekhelet é o nome do azul bíblico tingido do múrex — o azul das franjas do manto de oração
+      e a origem da faixa da bandeira. <em>não é azul escuro nº 7.</em> é um azul com três mil anos
+      de significado, e é o azul que a lions escolheu por convicção declarada.
+    </p>
+
+    <div class="capa-meta">
+      <div>fundo <span>azul meia-noite</span></div>
+      <div>metal <span>platina fria</span></div>
+      <div>display <span>jost · linhagem futura</span></div>
+      <div>ouro <span>ausente por decisão</span></div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ A TESE ============ -->
+<div class="wrap">
+<section>
+  <p class="kicker">a tese</p>
+  <h2>luxo sem ouro</h2>
+  <p class="lede">no repertório visual ocidental, luxo quase sempre é ouro. dourado é a muleta fácil — joalheria, hotel cinco estrelas, banca privada, todo mundo usa. a lions aposentou o ouro em 25 de julho. então a pergunta deixou de ser "como colocar azul no luxo" e passou a ser <strong>o que substitui o ouro como sinal de valor</strong>.</p>
+
+  <div class="grade">
+    <div class="card">
+      <h3>profundidade</h3>
+      <p>ouro dá luxo por brilho. azul dá por fundura. um <span style="font-family:var(--f-mono);font-size:13px;color:var(--blue-300)">#001852</span> sobre fundo quase-preto tem a leitura de veludo escuro — é o interior do estojo, não a joia.</p>
+    </div>
+    <div class="card">
+      <h3>metal frio</h3>
+      <p>platina, prata, aço. tem uma vantagem decisiva sobre o ouro: <strong>não é kitsch</strong>. dourado erra para cafona com facilidade; platina não erra nunca.</p>
+    </div>
+    <div class="card">
+      <h3>vazio</h3>
+      <p>a variável mais subestimada. luxo é espaço que se podia encher e escolheu-se não encher. a mesma paleta apertada vira banco popular; arejada vira family office.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNDO ============ -->
+<section>
+  <p class="kicker">01 · fundo</p>
+  <h2>a rampa de profundidade</h2>
+  <p class="lede">cinco níveis de escuro. todos azuis — nenhum preto neutro. é o que faz a diferença entre "tema escuro" e "peça nobre".</p>
+
+  <div class="rampa rampa5">
+    <div style="background:#010509;color:#8E9199"><b>void</b><i>#010509</i></div>
+    <div style="background:#020814;color:#8E9199"><b>abyss</b><i>#020814</i></div>
+    <div style="background:#050B26;color:#A4B0D0"><b>midnight</b><i>#050B26</i></div>
+    <div style="background:#0A1330;color:#A4B0D0"><b>surface</b><i>#0A1330</i></div>
+    <div style="background:#101B42;color:#B8CDFF"><b>surface 2</b><i>#101B42</i></div>
+  </div>
+  <p style="font-family:var(--f-mono);font-size:11.5px;color:var(--graphite);max-width:none">void: campo de entrada · abyss: fundo base · midnight: seção e header · surface: card · surface 2: hover</p>
+</section>
+
+<!-- ============ AZUL ============ -->
+<section>
+  <p class="kicker">02 · azul</p>
+  <h2>a joia</h2>
+  <p class="lede">nenhum azul novo foi inventado. os nove degraus são exatamente a rampa oficial da 360 v2.0 — o que muda é o que fica atrás deles.</p>
+
+  <div class="rampa rampa9">
+    <div style="background:#DBE6FF;color:#020814"><b>100</b></div>
+    <div style="background:#B8CDFF;color:#020814"><b>200</b></div>
+    <div style="background:#85A9FF;color:#020814"><b>300</b></div>
+    <div style="background:#2969FF;color:#fff"><b>400</b></div>
+    <div style="background:#0038B8;color:#fff"><b>500</b></div>
+    <div style="background:#002F9E;color:#fff"><b>600</b></div>
+    <div style="background:#002885;color:#B8CDFF"><b>700</b></div>
+    <div style="background:#00206B;color:#B8CDFF"><b>800</b></div>
+    <div style="background:#001852;color:#85A9FF"><b>900</b></div>
+  </div>
+  <p><strong>blue-400 <span class="chip" style="background:#2969FF"></span>#2969FF é a joia</strong> — o brilho pontual. no máximo três aparições por tela; se estiver em todo lugar deixou de ser joia e virou plástico. <strong>blue-500 <span class="chip" style="background:#0038B8"></span>#0038B8 é a marca</strong> — preenchimento de botão, barra, selo. <strong>blue-900 <span class="chip" style="background:#001852"></span>#001852 é o veludo</strong> — fundo de bloco nobre.</p>
+</section>
+
+<!-- ============ METAL ============ -->
+<section>
+  <p class="kicker">03 · metal</p>
+  <h2>a platina</h2>
+  <p class="lede">o metal nunca é chapado. superfície metálica sempre carrega uma virada de luz — platina sólida em área grande lê como cinza morto.</p>
+
+  <div class="rampa rampa5">
+    <div style="background:#F5F3EE;color:#020814"><b>bright</b><i>#F5F3EE</i></div>
+    <div style="background:#E5E4E2;color:#020814"><b>platina</b><i>#E5E4E2</i></div>
+    <div style="background:#C0C0C0;color:#020814"><b>prata</b><i>#C0C0C0</i></div>
+    <div style="background:#8E9199;color:#020814"><b>aço</b><i>#8E9199</i></div>
+    <div style="background:#4A4F58;color:#E5E4E2"><b>grafite</b><i>#4A4F58</i></div>
+  </div>
+
+  <div style="height:88px;border-radius:8px;background:linear-gradient(135deg,#F5F3EE 0%,#E5E4E2 34%,#A9ADB4 68%,#E5E4E2 100%);margin-top:18px"></div>
+  <p style="font-family:var(--f-mono);font-size:11.5px;color:var(--graphite);max-width:none">gradiente metal — o único jeito de platina parecer metal e não papel</p>
+
+  <div style="height:88px;border-radius:8px;background:linear-gradient(135deg,#2969FF 0%,#0038B8 46%,#001852 100%);margin-top:22px"></div>
+  <p style="font-family:var(--f-mono);font-size:11.5px;color:var(--graphite);max-width:none">gradiente safira — para faixa de capa, selo e barra de marca</p>
+</section>
+
+<!-- ============ TIPOGRAFIA ============ -->
+<section>
+  <p class="kicker">04 · tipografia</p>
+  <h2>peso fino, espaço largo</h2>
+  <p class="lede">a 360 proíbe serifa e a proibição continua de pé. a elegância aqui não vem de serifa — vem de peso 200 em escala grande e tracking amplo. jost é linhagem futura: bauhaus, modernista, aristocrática sem ser antiga.</p>
+
+  <div class="tipo-demo">
+    <p class="t-mono">display · jost 200 · tracking −0,02em</p>
+    <p class="t-d1">a clínica de<br>engenharia de ia</p>
+    <p class="t-d2">título de seção · jost 300 · tracking +0,02em</p>
+    <p class="t-body">corpo em inter 400, entrelinha 1,75 — mais respiro que o padrão. em peça prime o texto nunca encosta na borda nem no vizinho: a prosa também precisa de vazio para parecer cara. o comprimento de linha fica entre 62 e 66 caracteres, ponto.</p>
+    <p class="t-nota">kicker e dado sempre em jetbrains mono, caixa alta, tracking 0,22em</p>
+  </div>
+</section>
+
+<!-- ============ COMPONENTES ============ -->
+<section>
+  <p class="kicker">05 · componentes</p>
+  <h2>as peças</h2>
+  <p class="lede">canto discreto de 4px. nada de pill em peça institucional — pill é linguagem de aplicativo, não de banca privada. transições longas: luxo nunca tem pressa.</p>
+
+  <div class="btn-linha" style="margin-bottom:44px">
+    <button class="btn btn-primary">ação primária</button>
+    <button class="btn btn-metal">ação metal</button>
+    <button class="btn btn-ghost">ação discreta</button>
+    <span class="selo"><span class="selo-dot"></span>sistema ativo</span>
+  </div>
+
+  <div class="grade" style="margin-bottom:28px">
+    <div class="kpi">
+      <p class="kpi-num">75<small>M+</small></p>
+      <p class="kpi-rot">registros processados</p>
+      <p class="kpi-delta">base tse consolidada</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-num">42<small>/100</small></p>
+      <p class="kpi-rot">conformidade de marca</p>
+      <p class="kpi-delta" style="color:var(--warning)">antes da migração</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-num">17</p>
+      <p class="kpi-rot">bases cruzadas</p>
+      <p class="kpi-delta">tse · rfb · cgu · tcu</p>
+    </div>
+  </div>
+
+  <div class="grade" style="margin-bottom:34px">
+    <div class="card">
+      <h3>card padrão</h3>
+      <p>superfície sobre fundo, fio de 1px, elevação por luz interna. no hover o fio vira safira — o único movimento que a peça se permite.</p>
+    </div>
+    <div class="card card-noble">
+      <h3>card nobre</h3>
+      <p style="color:var(--blue-200)">fundo blue-900, o veludo. reservado para o bloco que precisa de peso: sumário executivo, valor de proposta, conclusão de laudo.</p>
+    </div>
+    <div class="card">
+      <label class="rot">campo de entrada</label>
+      <input class="campo" placeholder="cnpj ou razão social" aria-label="cnpj ou razão social">
+      <p style="margin-top:14px;font-size:13px;color:var(--graphite)">foco em safira, fundo void — o campo é mais escuro que o card, nunca mais claro.</p>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>elemento</th><th>token</th><th>contraste</th><th>situação</th></tr></thead>
+    <tbody>
+      <tr><td class="forte">texto principal</td><td class="mono"><span class="chip" style="background:#F5F3EE"></span>platinum-bright</td><td class="mono">18,1:1</td><td><span class="pill pill-ok">AAA</span></td></tr>
+      <tr><td class="forte">texto secundário</td><td class="mono"><span class="chip" style="background:#8E9199"></span>steel</td><td class="mono">6,4:1</td><td><span class="pill pill-ok">AA</span></td></tr>
+      <tr><td class="forte">link e destaque</td><td class="mono"><span class="chip" style="background:#85A9FF"></span>blue-300</td><td class="mono">8,7:1</td><td><span class="pill pill-ok">AAA</span></td></tr>
+      <tr><td class="forte">a joia</td><td class="mono"><span class="chip" style="background:#2969FF"></span>blue-400</td><td class="mono">4,4:1</td><td><span class="pill pill-mid">só texto grande</span></td></tr>
+      <tr><td class="forte">marca</td><td class="mono"><span class="chip" style="background:#0038B8"></span>blue-500</td><td class="mono">2,2:1</td><td><span class="pill pill-no">nunca texto</span></td></tr>
+      <tr><td class="forte">divisor</td><td class="mono"><span class="chip" style="background:#4A4F58"></span>graphite</td><td class="mono">2,4:1</td><td><span class="pill pill-no">nunca texto</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-family:var(--f-mono);font-size:11px;color:var(--graphite);margin-top:16px;max-width:none">contrastes calculados sobre o fundo abyss #020814 pela fórmula wcag 2.1 — medidos, não estimados.</p>
+</section>
+
+<!-- ============ PEÇA REAL ============ -->
+<section>
+  <p class="kicker">06 · aplicação</p>
+  <h2>capa de dossiê</h2>
+  <p class="lede">a mesma paleta, montada como peça de entrega. é aqui que se vê se a tese funciona.</p>
+
+  <div class="mock">
+    <div class="mock-topo">
+      <span>spectrum-x · lions intelligence</span>
+      <span>documento 001 / 2026</span>
+    </div>
+    <div class="mock-corpo">
+      <span class="mock-classe">confidencial</span>
+      <h3 class="mock-titulo">dossiê de inteligência<br>patrimonial e societária</h3>
+      <p class="mock-sub">alvo · pessoa jurídica</p>
+      <div class="mock-linha">
+        <div>emissão<b>26 de julho de 2026</b></div>
+        <div>bases cruzadas<b>17 fontes públicas</b></div>
+        <div>metodologia<b>validador-x 10d</b></div>
+        <div>classificação<b>acesso restrito</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAZ / NÃO FAZ ============ -->
+<section>
+  <p class="kicker">07 · lei da paleta</p>
+  <h2>faça · não faça</h2>
+
+  <div class="dupla">
+    <div class="lista">
+      <h4>faça</h4>
+      <ul>
+        <li>proporção 60-30-10: sessenta por cento de fundo, trinta de superfície e azul, dez de platina</li>
+        <li>padding mínimo de 40px em qualquer bloco, 112px entre seções</li>
+        <li>display sempre em peso 200 ou 300, com tracking amplo</li>
+        <li>metal sempre em gradiente, com virada de luz</li>
+        <li>a joia (blue-400) no máximo três vezes por tela</li>
+        <li>fio de 1px como borda — a peça se define por linha fina</li>
+      </ul>
+    </div>
+    <div class="lista mau">
+      <h4>não faça</h4>
+      <ul>
+        <li>dourado em qualquer lugar — foi aposentado em 25.07.2026</li>
+        <li>serifa — a 360 proíbe, e tekhelet não é exceção a ela</li>
+        <li>platina em bloco grande: vira alumínio de cozinha</li>
+        <li>blue-500 como cor de texto em fundo escuro: 2,2:1, ilegível</li>
+        <li>botão pill em peça institucional: linguagem de app, não de banca</li>
+        <li>misturar com qualquer outra paleta — consistência é o luxo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JURISDIÇÃO ============ -->
+<section>
+  <p class="kicker">08 · jurisdição</p>
+  <h2>uma só, e é esta</h2>
+  <p class="lede">as dez paletas anteriores — dubai gold, imperial sapphire, onyx &amp; diamond, ruby velvet, emerald cartier, platinum noir, royal bordeaux, saffron &amp; ink, quartz rose e midnight aurum — ficam arquivadas como registro histórico a partir de 26.07.2026, no mesmo regime do dourado.</p>
+  <p>marca de luxo não tem menu. quando existem dez opções, nenhuma é a identidade — são dez fantasias. a lions passa a ter <strong>uma paleta institucional</strong> (a 360 v2.0, azul e branco, para o dia) e <strong>uma paleta prime</strong> (tekhelet, azul meia-noite e platina, para a ocasião formal). a mesma marca em dois trajes, não duas marcas.</p>
+  <hr class="rule" style="margin:44px 0">
+  <table>
+    <thead><tr><th>ocasião</th><th>paleta</th><th>fundo</th></tr></thead>
+    <tbody>
+      <tr><td class="forte">site, app, dashboard, proposta, papel timbrado</td><td class="mono">360 v2.0</td><td class="mono">branco</td></tr>
+      <tr><td class="forte">dossiê, laudo, contrato internacional, pitch de investidor</td><td class="mono">tekhelet</td><td class="mono">azul meia-noite</td></tr>
+      <tr><td class="forte">peça setorial de cliente</td><td class="mono">360 + acento do cliente</td><td class="mono">conforme a peça</td></tr>
+    </tbody>
+  </table>
+</section>
+</div>
+
+<div class="wrap">
+<footer>
+  <hr class="rule" style="margin-bottom:40px">
+  <div class="assinatura">
+    <div>Lions Intelligence · CNPJ 52.253.957/0001-43 · www.lionsintelligence.com.br</div>
+    <div class="marca-fim">by lions intelligence</div>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "nome": "Lions Intelligence — design tokens",
+  "versao": "2.0",
+  "padrao": "360",
+  "vigente_desde": "2026-07-25",
+  "descricao": "Fonte unica da verdade cromatica do ecossistema Lions Intelligence. Consumivel por qualquer IA, gerador de tema ou pipeline de build. Qualquer cor fora deste arquivo nao e cor da Lions.",
+  "cor": {
+    "blue": {
+      "descricao": "primaria. azul da bandeira de israel. CTA, links, foco, marca.",
+      "brand": "#0038B8",
+      "50": "#F0F4FF",
+      "100": "#DBE6FF",
+      "200": "#B8CDFF",
+      "300": "#85A9FF",
+      "400": "#2969FF",
+      "500": "#0038B8",
+      "600": "#002F9E",
+      "700": "#002885",
+      "800": "#00206B",
+      "900": "#001852"
+    },
+    "white": {
+      "descricao": "branco da bandeira. fundo principal do sistema.",
+      "brand": "#FFFFFF"
+    },
+    "green": {
+      "descricao": "sucesso, status conectado, selo whatsapp. nao e CTA.",
+      "brand": "#25D366",
+      "50": "#F0FDF4",
+      "100": "#DCFCE7",
+      "200": "#BBF7D0",
+      "300": "#86EFAC",
+      "400": "#4ADE80",
+      "500": "#25D366",
+      "600": "#1FAE54",
+      "700": "#128C7E",
+      "800": "#166534",
+      "900": "#14532D"
+    },
+    "yellow": {
+      "descricao": "destaque raro. marcacao, numero importante.",
+      "brand": "#F5C518",
+      "50": "#FEFCE8",
+      "100": "#FEF9C3",
+      "200": "#FEF08A",
+      "300": "#FDE047",
+      "400": "#FACC15",
+      "500": "#F5C518",
+      "600": "#CA8A04",
+      "700": "#A16207",
+      "800": "#854D0E",
+      "900": "#713F12"
+    },
+    "ink": {
+      "descricao": "escala neutra. texto, bordas, fundos escuros.",
+      "brand": "#0F1419",
+      "50": "#F8F9FA",
+      "100": "#F1F3F4",
+      "200": "#E2E4E7",
+      "300": "#C8CCD0",
+      "400": "#9CA1A6",
+      "500": "#6B7280",
+      "600": "#4B5359",
+      "700": "#2A3138",
+      "800": "#1F252B",
+      "900": "#161B20",
+      "950": "#0F1419"
+    },
+    "paper": {
+      "descricao": "neutros quentes. fundo secundario, cards alternados, impresso.",
+      "base": "#F7F5F0",
+      "soft": "#EFEBE0",
+      "line": "#E5E1D8"
+    },
+    "navy": {
+      "descricao": "apoio. contraste em ilustracao e fundo escuro alternativo.",
+      "500": "#1A2638",
+      "700": "#0F1828"
+    },
+    "gold_aposentado": {
+      "descricao": "APOSENTADO em 25.07.2026. era a cor do leao dourado; o leao virou branco e azul. nao usar em lugar nenhum — fica so como registro historico.",
+      "valor": "#C9A84C"
+    }
+  },
+  "semantico": {
+    "bg": "white",
+    "bg-soft": "paper.base",
+    "bg-card": "white",
+    "bg-inverse": "ink.950",
+    "text": "ink.950",
+    "text-soft": "ink.700",
+    "text-muted": "ink.500",
+    "text-inverse": "white",
+    "border": "paper.line",
+    "border-strong": "ink.950",
+    "primary": "blue.500",
+    "primary-hover": "blue.600",
+    "primary-soft": "blue.50",
+    "on-primary": "white",
+    "accent": "yellow.500",
+    "success": "green.500",
+    "warning": "yellow.500",
+    "danger": "#DC2626",
+    "info": "blue.400",
+    "link": "blue.600"
+  },
+  "tipografia": {
+    "display": "Poppins 700/800",
+    "body": "Inter 400/500/600",
+    "mono": "JetBrains Mono 400/500",
+    "nota": "a v2 troca cor, nao fonte. a tipografia lions segue a mesma da v1."
+  },
+  "aposentado": {
+    "descricao": "paleta lions v1 (2026-04 a 2026-07-25). proibida em codigo novo. onde aparecer em codigo vivo, migrar.",
+    "de_para": {
+      "#c9a84c": "#0038B8  (gold era CTA -> agora blue-500; se for o leao, e asset, nao token)",
+      "#e4cf87": "#2969FF  (gold-soft -> blue-400)",
+      "#080d1a": "#0F1419  (navy fundo -> ink-950)",
+      "#0f172a": "#1A2638  (navy-2 -> navy-500) ATENCAO: este hex tambem e o slate-900 do tailwind em projetos nao-lions. nunca substituir em massa sem conferir arquivo por arquivo.",
+      "#1a2340": "#1A2638  (navy-3 -> navy-500)",
+      "#00e5c0": "#25D366  (teal acento -> green-500)",
+      "#0ea79a": "#1FAE54  (teal-dim -> green-600)",
+      "#0c1220": "#0F1419  (ink -> ink-950)",
+      "#fbfaf6": "#FFFFFF  (paper fundo -> white)",
+      "#f4f1e4": "#F7F5F0  (paper-2 -> paper)",
+      "#59637a": "#6B7280  (muted -> ink-500)",
+      "#e2dec8": "#E5E1D8  (line -> paper-line)",
+      "#e7543f": "#DC2626  (danger -> danger)"
+    }
+  },
+  "acessibilidade": {
+    "blue-500_sobre_white": "9.3:1 — AAA para texto normal",
+    "white_sobre_blue-500": "9.3:1 — AAA",
+    "green-500_sobre_white": "1.9:1 — REPROVADO para texto. usar so como preenchimento com texto ink-950.",
+    "yellow-500_sobre_white": "1.7:1 — REPROVADO para texto. so preenchimento.",
+    "regra": "texto colorido sobre branco: usar blue-600 ou mais escuro."
+  },
+  "simbolo": {
+    "descricao": "leao de ia da tribo de juda — branco e azul desde 25.07.2026. escolher pelo fundo.",
+    "claro": "assets-marca-lions/leao-lions-azul.png",
+    "escuro": "assets-marca-lions/leao-lions-branco.png",
+    "favicons": [
+      "assets-marca-lions/leao-favicon-azul.ico",
+      "assets-marca-lions/leao-favicon-32-azul.png",
+      "assets-marca-lions/leao-favicon-180-azul.png",
+      "assets-marca-lions/leao-favicon-192-azul.png"
+    ],
+    "proibido": "leao dourado (arquivado em assets-marca-lions/_arquivo-dourado/), leao ciano, leao desenhado a mao, versao branca sobre fundo claro"
+  }
+}

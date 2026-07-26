@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório — Raio-X do Design System — Lions Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* paleta oficial lions v2.0 — padrao 360 (vigente desde 25.07.2026) */
+  --blue-50:#F0F4FF; --blue-100:#DBE6FF; --blue-400:#2969FF; --blue-500:#0038B8; --blue-600:#002F9E;
+  --green-500:#25D366; --green-600:#1FAE54;
+  --yellow-500:#F5C518;
+  --ink-950:#0F1419; --ink-700:#2A3138; --ink-500:#6B7280; --ink-200:#E2E4E7;
+  --white:#FFFFFF; --paper:#F7F5F0; --paper-line:#E5E1D8;
+  --navy-500:#1A2638; --danger:#DC2626;
+  --f-title:'Poppins','Inter Tight',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  --maxw:900px; --pad:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:var(--f-body);color:var(--ink-950);-webkit-font-smoothing:antialiased}
+.folha{max-width:var(--maxw);margin:32px auto;background:var(--white);border:1px solid var(--paper-line);
+  box-shadow:0 1px 2px rgba(15,20,25,.04),0 30px 60px -30px rgba(15,20,25,.18);border-radius:4px;overflow:hidden}
+
+/* timbre */
+.timbre{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad) var(--pad) 26px;border-bottom:1px solid var(--paper-line)}
+.logo{display:flex;gap:14px;align-items:center}
+.mark{width:44px;height:44px;border-radius:8px;background:var(--blue-500);color:var(--white);
+  font-family:var(--f-title);font-weight:800;display:grid;place-items:center;font-size:22px}
+.nome strong{font-family:var(--f-title);font-weight:700;font-size:18px;color:var(--ink-950);display:block;letter-spacing:-.02em}
+.nome em{font-style:normal;color:var(--ink-500);font-size:12px;letter-spacing:.06em}
+.meta{text-align:right;color:var(--ink-500);font-size:11px;line-height:1.7;font-family:var(--f-mono)}
+
+.corpo{padding:36px var(--pad) 8px}
+.tipo{font-family:var(--f-title);font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--blue-500);margin:0 0 10px;border-left:3px solid var(--blue-500);padding-left:12px}
+h1.titulo{font-family:var(--f-title);font-weight:700;font-size:clamp(28px,3vw,34px);line-height:1.1;
+  letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--ink-500);font-size:16px;margin:0 0 22px}
+.metadados{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 0 24px;
+  border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);
+  font-family:var(--f-mono);font-size:12px;color:var(--ink-700)}
+.metadados span{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:9px;color:var(--blue-500);margin-bottom:3px}
+h2{font-family:var(--f-title);font-weight:700;font-size:21px;letter-spacing:-.02em;margin:34px 0 10px;padding-top:8px}
+h3{font-family:var(--f-title);font-weight:600;font-size:15px;margin:22px 0 6px;letter-spacing:.02em}
+p{line-height:1.7;font-size:15px;margin:0 0 14px;color:var(--ink-700)}
+strong{color:var(--ink-950)}
+a{color:var(--blue-600);text-decoration:none;border-bottom:1px solid var(--blue-100)}
+ul{margin:0 0 14px;padding-left:20px}li{line-height:1.7;font-size:15px;color:var(--ink-700);margin-bottom:5px}
+
+/* placar */
+.placar{background:var(--ink-950);border-radius:12px;padding:28px 30px;margin:22px 0 8px;color:var(--white)}
+.placar-topo{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.score{font-family:var(--f-title);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--white)}
+.score small{font-size:20px;color:var(--ink-500);font-weight:600}
+.score-tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-950);background:var(--yellow-500);padding:5px 11px;border-radius:999px}
+.barra-linha{display:grid;grid-template-columns:1fr 46px;gap:12px;align-items:center;margin-bottom:9px}
+.barra-rot{font-family:var(--f-mono);font-size:11px;color:var(--ink-200);margin-bottom:3px;letter-spacing:.04em}
+.trilho{height:7px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden}
+.preench{height:100%;border-radius:999px;background:var(--blue-400)}
+.preench.ok{background:var(--green-500)}
+.preench.mal{background:var(--danger)}
+.barra-num{font-family:var(--f-mono);font-size:12px;color:var(--white);text-align:right}
+
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}
+th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-500);
+  text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--ink-950);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--paper-line);color:var(--ink-700);vertical-align:top;line-height:1.5}
+td.num{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+tr:hover td{background:var(--blue-50)}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.chip{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(15,20,25,.14)}
+
+.alerta{border-left:3px solid var(--danger);background:#FEF2F2;padding:16px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+.alerta p{margin:0;color:var(--ink-950);font-size:14.5px}
+.nota{border-left:3px solid var(--blue-500);background:var(--blue-50);padding:16px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+.nota p{margin:0;color:var(--ink-950);font-size:14.5px}
+
+.prio{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--paper-line)}
+.prio-n{font-family:var(--f-title);font-weight:800;font-size:26px;color:var(--blue-500);line-height:1;letter-spacing:-.03em}
+.prio h3{margin:0 0 4px}
+.prio p{margin:0;font-size:14px}
+.prio .esf{font-family:var(--f-mono);font-size:11px;color:var(--ink-500);margin-top:6px;display:block}
+
+pre{background:var(--ink-950);color:#DBE6FF;font-family:var(--f-mono);font-size:12.5px;line-height:1.7;
+  padding:16px 18px;border-radius:8px;overflow-x:auto;margin:12px 0 18px}
+pre .c{color:var(--ink-500)}
+
+.rodape{margin-top:40px;padding:20px var(--pad) var(--pad);border-top:1px solid var(--paper-line);
+  display:flex;justify-content:space-between;align-items:center;color:var(--ink-500);font-size:11px;font-family:var(--f-mono);gap:16px}
+.assinatura{font-family:var(--f-title);font-weight:400;letter-spacing:.08em;color:var(--blue-500);white-space:nowrap}
+@media print{body{background:#fff}.folha{box-shadow:none;border:none;margin:0;max-width:none}}
+@media (max-width:640px){:root{--pad:24px}.metadados{grid-template-columns:repeat(2,1fr)}.timbre{flex-direction:column;gap:18px}.meta{text-align:left}}
+</style>
+</head>
+<body>
+<main class="folha">
+
+<header class="timbre">
+  <div class="logo">
+    <span class="mark">L</span>
+    <div class="nome">
+      <strong>Lions Intelligence</strong>
+      <em>clinica de engenharia de ia</em>
+    </div>
+  </div>
+  <div class="meta">
+    <div>CNPJ 52.253.957/0001-43</div>
+    <div>contato@lionsintelligence.com.br</div>
+    <div>www.lionsintelligence.com.br</div>
+  </div>
+</header>
+
+<section class="corpo">
+
+  <h1 class="tipo">Relatório técnico</h1>
+  <h1 class="titulo">raio-x do design system lions</h1>
+  <p class="sub">diagnóstico de conformidade cromática, tipográfica e de componentes — antes da publicação em claude design</p>
+
+  <div class="metadados">
+    <div><span>destinatario</span> rodrigo ribeiro</div>
+    <div><span>data</span> 26 de julho de 2026</div>
+    <div><span>referencia</span> DS-360-AUDIT-001</div>
+    <div><span>escopo</span> 7 projetos ativos</div>
+  </div>
+
+  <h2>sumário executivo</h2>
+  <p>a lions tem um design system <strong>escrito com qualidade de empresa grande</strong> e <strong>aplicado com aderência de zero</strong>. essa é a frase inteira do diagnóstico.</p>
+  <p>a doutrina cromática — o padrão 360 v2.0, publicado ontem, 25 de julho — é exemplar: quatro cores de marca com justificativa declarada, rampas completas de 50 a 900, aliases semânticos, contraste wcag medido por par de cores, tabela de-para da paleta aposentada, preset tailwind e json legível por máquina. isso é material de design system maduro, não de operação solo.</p>
+  <p>o problema é a distância entre o documento e o código. em <strong>10.173 declarações de cor</strong> encontradas nos sete projetos auditados, apenas <strong>402 usam uma cor que existe no sistema</strong> — <strong>3,95%</strong>. de sete projetos, <strong>um único</strong> importa os tokens. a paleta v1, aposentada há vinte e quatro horas, ainda aparece <strong>233 vezes</strong> em código vivo. e a fonte de display mais usada no ecossistema não é a poppins oficial: é a space grotesk, com quase quatro vezes mais ocorrências.</p>
+  <div class="alerta">
+    <p><strong>achado crítico de governança:</strong> o próprio <span class="mono">CLAUDE.md</span> do workspace e a skill <span class="mono">kael-lions-documentos</span> ainda instruem qualquer ia a usar navy/gold/teal — a paleta que a 360 v2.0 declarou proibida. ou seja: a fábrica de documentos da lions está programada para produzir peças fora da marca. toda proposta gerada hoje sai dourada.</p>
+  </div>
+
+  <h2>placar</h2>
+  <div class="placar">
+    <div class="placar-topo">
+      <div class="score">42<small>/100</small></div>
+      <div class="score-tag">sistema escrito, não adotado</div>
+    </div>
+    <div>
+      <div class="barra-rot">definição de tokens</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench ok" style="width:92%"></div></div><div class="barra-num">92</div></div>
+      <div class="barra-rot">documentação da doutrina (360)</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench ok" style="width:88%"></div></div><div class="barra-num">88</div></div>
+      <div class="barra-rot">prontidão para o /design-sync</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench" style="width:30%"></div></div><div class="barra-num">30</div></div>
+      <div class="barra-rot">consistência tipográfica</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench mal" style="width:22%"></div></div><div class="barra-num">22</div></div>
+      <div class="barra-rot">biblioteca de componentes</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench mal" style="width:15%"></div></div><div class="barra-num">15</div></div>
+      <div class="barra-rot">adoção em produção</div>
+      <div class="barra-linha"><div class="trilho"><div class="preench mal" style="width:4%"></div></div><div class="barra-num">4</div></div>
+    </div>
+  </div>
+  <p class="mono" style="font-size:12px;color:var(--ink-500)">score = média simples das seis dimensões. a nota é baixa por adoção, não por qualidade do sistema — e essa é uma boa notícia: adoção se corrige com script, qualidade de sistema não.</p>
+
+  <h2>metodologia</h2>
+  <p>varredura direta no workspace <span class="mono">01_Dev_Rodrigo_Google_Appe</span>, em sete projetos com propriedade digital viva: <span class="mono">site-lionsintelligence</span>, <span class="mono">RAIOXJURIDICO</span>, <span class="mono">dossie-minerva-foods</span>, <span class="mono">prime-diagnostico</span>, <span class="mono">crm-lions</span>, <span class="mono">lions-hub</span> e <span class="mono">Spectrum-X-byLionsIntelligence</span>. arquivos considerados: html, css, js, jsx, ts, tsx e svg, excluídos <span class="mono">node_modules</span>, <span class="mono">dist</span> e <span class="mono">build</span>. a lista de cores oficiais usada como gabarito é a rampa completa do <span class="mono">tokens-lions.json</span> v2.0, mais branco e preto puros.</p>
+
+  <h2>achado 1 — cobertura de tokens</h2>
+  <table>
+    <thead><tr><th>projeto</th><th>declarações de cor</th><th>dentro do sistema</th><th>conformidade</th><th>importa tokens</th></tr></thead>
+    <tbody>
+      <tr><td>site-lionsintelligence</td><td class="num">604</td><td class="num">111</td><td class="num">18,4%</td><td class="num">sim</td></tr>
+      <tr><td>crm-lions</td><td class="num">1.220</td><td class="num">70</td><td class="num">5,7%</td><td class="num">não</td></tr>
+      <tr><td>RAIOXJURIDICO</td><td class="num">344</td><td class="num">19</td><td class="num">5,5%</td><td class="num">não</td></tr>
+      <tr><td>lions-hub</td><td class="num">223</td><td class="num">8</td><td class="num">3,6%</td><td class="num">não</td></tr>
+      <tr><td>Spectrum-X</td><td class="num">7.639</td><td class="num">192</td><td class="num">2,5%</td><td class="num">não</td></tr>
+      <tr><td>prime-diagnostico</td><td class="num">94</td><td class="num">2</td><td class="num">2,1%</td><td class="num">não</td></tr>
+      <tr><td>dossie-minerva-foods</td><td class="num">49</td><td class="num">0</td><td class="num">0,0%</td><td class="num">não</td></tr>
+      <tr><td><strong>total</strong></td><td class="num"><strong>10.173</strong></td><td class="num"><strong>402</strong></td><td class="num"><strong>3,95%</strong></td><td class="num"><strong>1 de 7</strong></td></tr>
+    </tbody>
+  </table>
+  <p>o spectrum-x concentra 75% de todas as declarações de cor do ecossistema e tem <strong>851 hexadecimais distintos</strong> — mais de vinte vezes o tamanho da paleta oficial. é o projeto mais ambicioso da casa e o mais distante da marca.</p>
+  <p>o <span class="mono">dossie-minerva-foods</span> merece atenção imediata pelo calendário: <strong>zero conformidade</strong>, e há reunião com a minerva marcada para amanhã, 27 de julho.</p>
+
+  <h2>achado 2 — as cores que não são da lions</h2>
+  <p>doze hexadecimais mais frequentes entre os que estão fora do sistema:</p>
+  <table>
+    <thead><tr><th>cor</th><th>ocorrências</th><th>diagnóstico</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><span class="chip" style="background:#f5b800"></span>#f5b800</td><td class="num">232</td><td>amarelo quase-oficial — o token é <span class="mono">#F5C518</span>. diferença invisível a olho nu, fatal para consistência</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#8f9bb8"></span>#8f9bb8</td><td class="num">187</td><td>cinza-azulado sem token equivalente</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#00e5ff"></span>#00e5ff</td><td class="num">181</td><td>ciano — proibido explicitamente pela 360</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#ef4444"></span>#ef4444</td><td class="num">179</td><td>vermelho tailwind concorrendo com o danger <span class="mono">#DC2626</span></td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#b11e2a"></span>#b11e2a</td><td class="num">171</td><td>vinho — segundo vermelho não previsto</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#ffc107"></span>#ffc107</td><td class="num">170</td><td>amarelo bootstrap — terceiro amarelo do ecossistema</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#c9a961"></span>#c9a961</td><td class="num">162</td><td>gold spectrum-x — aposentado em 25.07.2026</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#c5a059"></span>#c5a059</td><td class="num">158</td><td>quarta variante de dourado</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#0b1f3a"></span>#0b1f3a</td><td class="num">153</td><td>navy alternativo — não é <span class="mono">#1A2638</span></td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#fff3cd"></span>#fff3cd</td><td class="num">151</td><td>fundo de alerta bootstrap</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#1a3a5c"></span>#1a3a5c</td><td class="num">151</td><td>quinto azul escuro do ecossistema</td></tr>
+      <tr><td class="mono"><span class="chip" style="background:#9b4dff"></span>#9b4dff</td><td class="num">140</td><td>roxo — não existe roxo na lions</td></tr>
+    </tbody>
+  </table>
+  <div class="nota">
+    <p><strong>leitura estratégica:</strong> três amarelos, cinco azuis escuros, quatro dourados e um roxo convivendo. isso não é variedade — é o custo de cada peça ter nascido sem gabarito. cada tela nova gasta tempo escolhendo cor de novo, e o cliente percebe como falta de acabamento antes de perceber como falta de padrão.</p>
+  </div>
+
+  <h2>achado 3 — a paleta v1 ainda está viva</h2>
+  <p>a 360 v2.0 aposentou navy/gold/teal em 25.07.2026. vinte e quatro horas depois, os hexadecimais da lista de-para ainda aparecem <strong>233 vezes</strong> em código vivo:</p>
+  <table>
+    <thead><tr><th>projeto</th><th>ocorrências da paleta aposentada</th></tr></thead>
+    <tbody>
+      <tr><td>Spectrum-X</td><td class="num">161</td></tr>
+      <tr><td>site-lionsintelligence</td><td class="num">49</td></tr>
+      <tr><td>RAIOXJURIDICO</td><td class="num">11</td></tr>
+      <tr><td>prime-diagnostico</td><td class="num">6</td></tr>
+      <tr><td>dossie-minerva-foods · crm-lions · lions-hub</td><td class="num">2 cada</td></tr>
+    </tbody>
+  </table>
+  <p>o site institucional é o caso mais urgente: é a vitrine, é o único projeto que já importa os tokens, e ainda assim carrega 49 resíduos da paleta velha. quem chega pelo <span class="mono">lionsintelligence.com.br</span> vê as duas identidades ao mesmo tempo.</p>
+
+  <h2>achado 4 — tipografia</h2>
+  <table>
+    <thead><tr><th>família</th><th>ocorrências</th><th>situação</th></tr></thead>
+    <tbody>
+      <tr><td>JetBrains Mono</td><td class="num">1.167</td><td>oficial (mono)</td></tr>
+      <tr><td>Space Grotesk</td><td class="num">301</td><td>fora do sistema</td></tr>
+      <tr><td>Cormorant Garamond</td><td class="num">289</td><td>fora do sistema — serifa, proibida pela 360</td></tr>
+      <tr><td>Inter</td><td class="num">176</td><td>oficial (corpo)</td></tr>
+      <tr><td>Orbitron</td><td class="num">100</td><td>fora do sistema</td></tr>
+      <tr><td>Playfair Display</td><td class="num">88</td><td>fora do sistema — serifa</td></tr>
+      <tr><td>Poppins</td><td class="num">85</td><td>oficial (display)</td></tr>
+      <tr><td>Arial · Verdana · Courier New</td><td class="num">70</td><td>fallback de sistema, sem intenção de design</td></tr>
+    </tbody>
+  </table>
+  <p><strong>37,3% das declarações de fonte estão fora do sistema.</strong> e o dado que mais dói: a poppins, fonte oficial de display, aparece 85 vezes — enquanto a space grotesk, que não é fonte da lions, aparece 301. na prática, a tipografia de título da lions hoje é a space grotesk.</p>
+  <p>a cormorant garamond (289 ocorrências) e a playfair (88) são herança do padrão editorial dos dossiês. a 360 v2.0 encerrou a exceção de marca em 25.07 — o spectrum-x passou a vestir poppins. essa migração ainda não aconteceu em código.</p>
+
+  <h2>achado 5 — componentes</h2>
+  <p>não existe biblioteca. existem redefinições. cada arquivo que precisa de um botão desenha um botão:</p>
+  <table>
+    <thead><tr><th>componente</th><th>arquivos que o redefinem do zero</th><th>leitura</th></tr></thead>
+    <tbody>
+      <tr><td>hero</td><td class="num">56</td><td>56 versões da primeira impressão da marca</td></tr>
+      <tr><td>card</td><td class="num">45</td><td>o componente mais usado, zero canônico</td></tr>
+      <tr><td>botão</td><td class="num">34</td><td>o <span class="mono">.btn-primary</span> já existe nos tokens e é ignorado</td></tr>
+      <tr><td>badge</td><td class="num">32</td><td>—</td></tr>
+      <tr><td>kpi</td><td class="num">30</td><td>núcleo de todo dashboard e dossiê</td></tr>
+      <tr><td>footer</td><td class="num">20</td><td>onde vai a assinatura da marca</td></tr>
+      <tr><td>tab · modal · header</td><td class="num">18</td><td>—</td></tr>
+      <tr><td>tabela</td><td class="num">2</td><td><strong>lacuna</strong> — produto de dados sem componente de tabela</td></tr>
+      <tr><td>input</td><td class="num">1</td><td><strong>lacuna crítica</strong> — não há sistema de formulário</td></tr>
+      <tr><td>toast / feedback</td><td class="num">0</td><td><strong>lacuna crítica</strong> — nenhum padrão de erro, carregamento ou confirmação</td></tr>
+    </tbody>
+  </table>
+  <div class="alerta">
+    <p><strong>a lacuna de formulário e de feedback é a mais cara.</strong> a lions vende produto de dados — raio-x jurídico, spectrum-x, crm — e produto de dados é feito de entrada de dado e resposta ao dado. sem input padronizado e sem estado de erro/carregamento, cada tela improvisa a hora em que o cliente mais julga o sistema: quando ele digita algo e espera resposta.</p>
+  </div>
+
+  <h2>ações prioritárias</h2>
+
+  <div class="prio">
+    <div class="prio-n">1</div>
+    <div>
+      <h3>corrigir as instruções antes de corrigir o código</h3>
+      <p>atualizar o <span class="mono">CLAUDE.md</span> (§ identidade visual) e a skill <span class="mono">kael-lions-documentos</span> para a paleta v2.0. enquanto não fizer isso, toda ia da casa continua gerando peça dourada — e o volume de código fora do padrão cresce mais rápido do que a migração corrige.</p>
+      <span class="esf">esforço: 30 minutos · impacto: estanca a fonte do problema</span>
+    </div>
+  </div>
+
+  <div class="prio">
+    <div class="prio-n">2</div>
+    <div>
+      <h3>repintar o dossiê minerva antes da reunião de 27.07</h3>
+      <p>zero conformidade, 49 declarações de cor, apresentação amanhã. é o menor esforço de migração da lista e o de maior exposição comercial.</p>
+      <span class="esf">esforço: 1 hora · impacto: a peça que vai à mesa da minerva veste a marca</span>
+    </div>
+  </div>
+
+  <div class="prio">
+    <div class="prio-n">3</div>
+    <div>
+      <h3>construir a biblioteca canônica e sincronizar com o claude design</h3>
+      <p>uma pasta <span class="mono">lions-design-system/</span> com os tokens v2.0 mais doze componentes documentados — botão, card, input, select, badge, kpi, tabela, header, footer, hero, modal e toast — cada um com variantes, estados, acessibilidade e preview. essa pasta, e só ela, é o alvo do <span class="mono">/design-sync</span>.</p>
+      <span class="esf">esforço: 1 a 2 dias · impacto: toda entrega futura nasce padronizada, em qualquer ia</span>
+    </div>
+  </div>
+
+  <h2>o caminho até a nuvem</h2>
+  <p>a publicação em claude design não é o primeiro passo — é o terceiro. sincronizar o estado atual publicaria a bagunça em alta resolução e ainda a distribuiria para toda a organização.</p>
+  <pre><span class="c"># 1. estancar — instruções na paleta v2.0</span>
+CLAUDE.md · kael-lions-documentos · demais skills visuais
+
+<span class="c"># 2. construir — a pasta canônica</span>
+lions-design-system/
+  tokens/       <span class="c"># css · json · preset tailwind (já existem, só mudam de casa)</span>
+  componentes/  <span class="c"># 12 peças em html standalone, com preview e doc</span>
+  README.md
+
+<span class="c"># 3. publicar — claude code no mac, apontando só para a pasta limpa</span>
+cd lions-design-system
+claude
+/design-login      <span class="c"># uma única vez</span>
+/design-sync</pre>
+  <p>observação técnica: o <span class="mono">/design-sync</span> exige terminal interativo. esta sessão roda na nuvem e não tem autorização de design-system — a etapa 3 é obrigatoriamente executada por você, no seu mac. as etapas 1 e 2 podem ser feitas daqui.</p>
+
+  <h2>o que isso destrava comercialmente</h2>
+  <p>a lions tem oito linhas de produto e faturamento zero. o gargalo declarado é monetização, e design system parece assunto de estética — não é. é assunto de <strong>custo marginal de entrega</strong>.</p>
+  <p>hoje, cada one-pager, cada dashboard e cada dossiê é artesanato: escolhe-se cor, redesenha-se botão, reinventa-se card. quarenta e cinco cards diferentes é o retrato exato disso. com biblioteca canônica publicada, a linha 5 do ecossistema — one-pagers e sites para clientes — deixa de ser hora vendida e vira <strong>entrega replicável em minutos</strong>, com margem de produto e não de serviço. e a linha 7, plugins e skills vendidos como produto, ganha o ativo que faltava: um design system proprietário é exatamente o tipo de coisa que se licencia.</p>
+  <p>a crítica construtiva, direta: a 360 v2.0 foi escrita ontem com rigor de manual de marca de multinacional, e vinte e quatro horas depois nenhum código a obedece. sistema que não é aplicado não é sistema — é intenção documentada. o trabalho difícil, que é decidir, você já fez. falta o trabalho mecânico, que é propagar, e esse dá para automatizar.</p>
+
+  <h2>riscos</h2>
+  <ul>
+    <li><strong>migração em massa do <span class="mono">#0f172a</span>:</strong> a própria 360 alerta — esse hexadecimal também é o <span class="mono">slate-900</span> do tailwind em projetos não-lions. substituição automática quebra layout de terceiros. tratar arquivo por arquivo.</li>
+    <li><strong>documentos já enviados:</strong> propostas e contratos assinados são registro histórico e não se repintam. a migração vale só para propriedade digital viva.</li>
+    <li><strong>assets de terceiros:</strong> <span class="mono">prime-P.png</span> e cores de marca de cliente entram como acento sobre arquitetura lions — não são desvio de padrão.</li>
+    <li><strong>atendeai,oh!:</strong> a própria 360 marca a marca como pendente — brand book e logos ainda em verde. decidir antes de sincronizar, ou ela entra no sistema como exceção não resolvida.</li>
+  </ul>
+
+  <h2>anexo — números brutos</h2>
+  <table>
+    <thead><tr><th>indicador</th><th>valor</th></tr></thead>
+    <tbody>
+      <tr><td>projetos auditados</td><td class="num">7</td></tr>
+      <tr><td>declarações de cor encontradas</td><td class="num">10.173</td></tr>
+      <tr><td>declarações dentro do sistema</td><td class="num">402 (3,95%)</td></tr>
+      <tr><td>hexadecimais distintos só no spectrum-x</td><td class="num">851</td></tr>
+      <tr><td>ocorrências da paleta v1 aposentada</td><td class="num">233</td></tr>
+      <tr><td>projetos que importam os tokens</td><td class="num">1 de 7</td></tr>
+      <tr><td>declarações de fonte fora do sistema</td><td class="num">848 (37,3%)</td></tr>
+      <tr><td>arquivos que redefinem card do zero</td><td class="num">45</td></tr>
+      <tr><td>arquivos que redefinem hero do zero</td><td class="num">56</td></tr>
+      <tr><td>componentes de formulário padronizados</td><td class="num">0</td></tr>
+      <tr><td>tokens de cor definidos na v2.0</td><td class="num">38 + semânticos</td></tr>
+    </tbody>
+  </table>
+  <p class="mono" style="font-size:11.5px;color:var(--ink-500)">varredura executada em 26.07.2026 sobre o workspace 01_Dev_Rodrigo_Google_Appe. contagens obtidas por expressão regular sobre arquivos html, css, js, jsx, ts, tsx e svg, excluídos node_modules, dist e build. gabarito de conformidade: rampa completa do tokens-lions.json v2.0, mais branco e preto puros.</p>
+
+</section>
+
+<footer class="rodape">
+  <div class="dados">Lions Intelligence · CNPJ 52.253.957/0001-43 · (51) 93618-9561 · www.lionsintelligence.com.br</div>
+  <div class="assinatura">by lions intelligence</div>
+</footer>
+
+</main>
+</body>
+</html>
