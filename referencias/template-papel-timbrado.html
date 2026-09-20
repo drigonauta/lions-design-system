@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[TIPO] — [DESTINATARIO] — Lions Intelligence</title>
+<link rel="stylesheet" href="../tokens/tokens-lions.css">
+<style>
+/* papel timbrado 360 — cores vêm de tokens-lions.css. aqui só ritmo da folha. */
+:root{
+  --f-title: var(--font-display);
+  --f-body: var(--font-body);
+  --f-mono: var(--font-mono);
+  --maxw:900px; --pad:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:var(--f-body);color:var(--ink-950);
+  -webkit-font-smoothing:antialiased}
+/* a folha PRECISA de borda — fundo e folha sao ambos claros */
+.folha{max-width:var(--maxw);margin:32px auto;background:var(--white);
+  border:1px solid var(--paper-line);border-radius:4px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(15,20,25,.04),0 30px 60px -30px rgba(15,20,25,.18)}
+
+/* ---------- timbre ---------- */
+.timbre{display:flex;justify-content:space-between;align-items:flex-start;
+  padding:var(--pad) var(--pad) 26px;border-bottom:1px solid var(--paper-line)}
+.logo{display:flex;gap:14px;align-items:center}
+.mark{width:44px;height:44px;border-radius:8px;background:var(--blue-500);color:var(--white);
+  font-family:var(--f-title);font-weight:800;display:grid;place-items:center;font-size:22px}
+.nome strong{font-family:var(--f-title);font-weight:700;font-size:18px;color:var(--ink-950);
+  display:block;letter-spacing:-.02em}
+.nome em{font-style:normal;color:var(--ink-500);font-size:12px;letter-spacing:.06em}
+.meta{text-align:right;color:var(--ink-500);font-size:11px;line-height:1.7;font-family:var(--f-mono)}
+
+/* ---------- corpo ---------- */
+.corpo{padding:36px var(--pad) 8px}
+.tipo{font-family:var(--f-title);font-weight:800;font-size:13px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--blue-500);margin:0 0 10px;
+  border-left:3px solid var(--blue-500);padding-left:12px}
+.titulo{font-family:var(--f-title);font-weight:700;font-size:clamp(28px,3vw,34px);
+  line-height:1.1;letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--ink-500);font-size:16px;margin:0 0 22px}
+.metadados{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 0 24px;
+  border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);
+  font-family:var(--f-mono);font-size:12px;color:var(--ink-700)}
+.metadados span{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:9px;
+  color:var(--blue-500);margin-bottom:3px}
+h2{font-family:var(--f-title);font-weight:700;font-size:21px;letter-spacing:-.02em;margin:34px 0 10px}
+h3{font-family:var(--f-title);font-weight:600;font-size:15px;margin:22px 0 6px}
+p{line-height:1.7;font-size:15px;margin:0 0 14px;color:var(--ink-700);max-width:66ch}
+strong{color:var(--ink-950)}
+ul{margin:0 0 14px;padding-left:20px}
+li{line-height:1.7;font-size:15px;color:var(--ink-700);margin-bottom:5px}
+a{color:var(--blue-600);text-decoration:none;border-bottom:1px solid var(--blue-100)}
+
+/* ---------- pecas ---------- */
+.selo{display:inline-block;padding:5px 12px;background:var(--blue-50);color:var(--blue-600);
+  border:1px solid var(--blue-100);font-family:var(--f-mono);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
+.nobre{background:var(--blue-900);color:#DBE6FF;border-radius:12px;padding:28px 30px;margin:22px 0}
+.nobre h3{color:var(--white);margin-top:0}
+.nobre p{color:#B8CDFF;margin-bottom:0}
+.valor{font-family:var(--f-title);font-weight:700;font-size:38px;letter-spacing:-.03em;
+  color:var(--white);margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 18px}
+th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue-500);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--ink-950)}
+td{padding:9px 10px;border-bottom:1px solid var(--paper-line);color:var(--ink-700);vertical-align:top}
+td.forte{color:var(--ink-950);font-weight:500}
+td.num{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+.nota{border-left:3px solid var(--blue-500);background:var(--blue-50);padding:16px 18px;
+  border-radius:0 8px 8px 0;margin:16px 0}
+.nota p{margin:0;color:var(--ink-950);font-size:14.5px}
+.assinatura-bloco{margin-top:44px;padding-top:20px;border-top:1px solid var(--paper-line)}
+.assinatura-bloco .linha{width:260px;border-bottom:1px solid var(--ink-950);margin-bottom:8px;height:40px}
+.assinatura-bloco strong{display:block;font-family:var(--f-title);font-size:15px}
+.assinatura-bloco span{font-size:13px;color:var(--ink-500)}
+
+/* ---------- rodape ---------- */
+.rodape{margin-top:48px;padding:20px var(--pad) var(--pad);border-top:1px solid var(--paper-line);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  color:var(--ink-500);font-size:11px;font-family:var(--f-mono)}
+.assinatura{font-family:var(--f-title);font-weight:400;letter-spacing:.08em;color:var(--blue-500);
+  white-space:nowrap;font-size:12px}
+
+@media print{body{background:#fff}.folha{box-shadow:none;border:none;margin:0;max-width:none}}
+@media (max-width:640px){:root{--pad:24px}.metadados{grid-template-columns:repeat(2,1fr)}
+  .timbre{flex-direction:column;gap:18px}.meta{text-align:left}}
+</style>
+</head>
+<body>
+<main class="folha">
+
+  <header class="timbre">
+    <div class="logo">
+      <span class="mark">L</span>
+      <div class="nome">
+        <strong>Lions Intelligence</strong>
+        <em>clinica de engenharia de ia</em>
+      </div>
+    </div>
+    <div class="meta">
+      <div>CNPJ 52.253.957/0001-43</div>
+      <div>contato@lionsintelligence.com.br</div>
+      <div>www.lionsintelligence.com.br</div>
+    </div>
+  </header>
+
+  <section class="corpo">
+
+    <h1 class="tipo">[PROPOSTA / MOU / CARTA / RELATORIO / ONE-PAGER / PARECER]</h1>
+    <h1 class="titulo">[titulo do documento]</h1>
+    <p class="sub">[subtitulo de uma linha, opcional]</p>
+
+    <div class="metadados">
+      <div><span>destinatario</span> [nome]</div>
+      <div><span>data</span> [DD de MMM de AAAA]</div>
+      <div><span>referencia</span> [codigo interno]</div>
+      <div><span>validade</span> [prazo, se houver]</div>
+    </div>
+
+    <h2>[primeira secao]</h2>
+    <p>[corpo em letras miudas, prosa densa, sem emoji. medida travada em 66 caracteres.]</p>
+
+    <div class="nota">
+      <p>[destaque, alerta ou observacao que precisa saltar do texto]</p>
+    </div>
+
+    <h2>[segunda secao]</h2>
+    <table>
+      <thead><tr><th>item</th><th>descricao</th><th>valor</th></tr></thead>
+      <tbody>
+        <tr><td class="forte">[item]</td><td>[descricao]</td><td class="num">R$ 0,00</td></tr>
+      </tbody>
+    </table>
+
+    <div class="nobre">
+      <h3>[investimento / conclusao / numero que importa]</h3>
+      <p class="valor">R$ 0,00</p>
+      <p>[condicao, prazo ou observacao]</p>
+    </div>
+
+    <h2>proximos passos</h2>
+    <ul>
+      <li>[passo um]</li>
+      <li>[passo dois]</li>
+    </ul>
+
+    <div class="assinatura-bloco">
+      <div class="linha"></div>
+      <strong>Rodrigo Castro Ribeiro</strong>
+      <span>fundador · Lions Intelligence</span>
+    </div>
+
+  </section>
+
+  <footer class="rodape">
+    <div class="dados">Lions Intelligence · CNPJ 52.253.957/0001-43 · (51) 93618-9561 · www.lionsintelligence.com.br</div>
+    <div class="assinatura">by lions intelligence</div>
+  </footer>
+
+</main>
+</body>
+</html>

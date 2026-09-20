@@ -1,34 +1,37 @@
 # lions design system
 
 > fonte única da verdade visual da Lions Intelligence.
-> padrão 360 v2.0 (vigente desde 25.07.2026) + paleta prime tekhelet (26.07.2026).
+> padrão 360 v2.1 (rampa vigente desde 25.07.2026) + tema de produto atendeaí,oh + paleta prime tekhelet.
 > qualquer cor, fonte ou componente fora desta pasta não é da lions.
 
 ---
 
-## as duas peles
+## as três peles
 
-| ocasião | pele | fundo | quando |
-|---|---|---|---|
-| **institucional / diurna** | 360 v2.0 | branco `#FFFFFF` | site, app, dashboard, proposta, papel timbrado, one-pager, peça de cliente |
-| **prime / noturna** | tekhelet | azul meia-noite `#001852` | dossiê, laudo, contrato internacional, pitch de investidor, modo de leitura |
+mesma rampa de azul/verde/papel/ink. aliases diferentes. **nunca se misturam na mesma peça.**
 
-mesma marca, mesmos azuis, dois trajes. nunca se misturam na mesma peça.
+| pele | ocasião | cta | display | fundo |
+|---|---|---|---|---|
+| **360** | site, app, dashboard, proposta, papel timbrado | `blue-500` `#0038B8` + texto branco | Poppins | branco `#FFFFFF` |
+| **atendeaioh** | CRM WhatsApp (produto) | `green-500` `#25D366` + texto `ink-950` | Bricolage Grotesque | branco / paper |
+| **tekhelet** | dossiê, laudo, pitch, leitura | `blue-500` preenchimento; joia `blue-400` pontual | Jost 200/300 | abyss `#020814` |
+
+atendeaioh **não substitui** a 360. é tema de produto: verde no botão, azul na marca. tekhelet **não é** 360 invertida — fundo `#001852` (blue-900) é erro.
 
 ---
 
 ## as quatro cores de marca
 
-| papel | token | hex | uso |
+| papel | token | hex | uso na 360 |
 |---|---|---|---|
-| primária | `blue-500` | `#0038B8` | botão, link, foco, barra de marca, gráfico principal |
-| fundo | `white` | `#FFFFFF` | fundo de página, de card, papel de documento |
-| sucesso | `green-500` | `#25D366` | status conectado, confirmação, selo whatsapp |
-| destaque | `yellow-500` | `#F5C518` | marcação, número que importa — uso raro |
+| primária | `blue-500` | `#0038B8` | botão, link, foco, barra de marca |
+| fundo | `white` | `#FFFFFF` | fundo de página, de card, papel |
+| sucesso | `green-500` | `#25D366` | status, selo whatsapp — **não CTA** |
+| destaque | `yellow-500` | `#F5C518` | marcação rara |
 
-o azul e o branco vêm da **bandeira de israel**. é escolha declarada do fundador, não coincidência cromática. o símbolo da casa é o **leão da tribo de judá**, em branco e azul.
+o azul e o branco vêm da **bandeira de israel**. o símbolo da casa é o **leão da tribo de judá**, em branco e azul.
 
-neutros: `ink-950 #0F1419` (tinta) · `ink-700 #2A3138` (texto secundário) · `ink-500 #6B7280` (apagado) · `paper #F7F5F0` (fundo alternado) · `paper-line #E5E1D8` (borda) · `danger #DC2626`.
+neutros: `ink-950 #0F1419` · `ink-700 #2A3138` · `ink-500 #6B7280` · `paper #F7F5F0` · `paper-line #E5E1D8` · `danger #DC2626`.
 
 o dourado `#C9A84C` foi **aposentado em 25.07.2026** e não é usado em lugar nenhum.
 
@@ -36,24 +39,39 @@ o dourado `#C9A84C` foi **aposentado em 25.07.2026** e não é usado em lugar ne
 
 ## tipografia
 
-- **Poppins** 400/500/600/700/800 — display, título, marca
-- **Inter** 400/500/600/700 — corpo e interface
+- **360:** Poppins 400/500/600/700/800 — display
+- **atendeaioh:** Bricolage Grotesque 600/700/800 — display
+- **tekhelet:** Jost 200/300 — display (peso fino = luxo)
+- **Inter** 400/500/600/700 — corpo em todas as peles
 - **JetBrains Mono** 400/500 — kicker, dado, código, selo
 
-**nunca serifa.** raio de canto: 4 · 8 · 12 · 20 · pill (999px).
+**nunca serifa.** raio de canto 360: 4 · 8 · 12 · 20 · pill. atendeaioh troca pill por 8px. tekhelet não usa pill.
 
 ---
 
 ## regras que não se negociam
 
 1. **use os aliases semânticos** (`--color-primary`, `--color-bg`, `--color-text`), nunca o hex cru.
-2. **todo card sobre fundo branco leva borda.** fundo e card são ambos brancos: sem borda o card some. armadilha número 1 da 360.
+2. **todo card sobre fundo branco leva borda.** fundo e card são ambos brancos: sem borda o card some.
 3. **texto colorido sobre branco:** `blue-600` ou mais escuro.
-4. **em fundo escuro a primária vira `blue-400`** — o `blue-500` não tem contraste sobre tinta (2,2:1).
-5. **`green-500` e `yellow-500` nunca são cor de texto** — 1,9:1 e 1,7:1 sobre branco, reprovados na WCAG. servem como preenchimento, com texto `ink-950` por cima.
-6. **cor nunca é o único sinal** — todo estado tem texto ou ícone junto.
-7. **assinatura obrigatória:** toda peça termina com `by lions intelligence` em letras miúdas.
-8. **sem gradiente arco-íris, emoji decorativo, stock photo tech genérica, ícone de lâmpada/cérebro/robô, nem "powered by AI" visível.**
+4. **em fundo tekhelet a primária de texto é `blue-300`.** `blue-500` como texto tem 2,2:1.
+5. **`green-500` e `yellow-500` nunca são cor de texto** na 360 — 1,9:1 e 1,7:1. servem como preenchimento, com `ink-950` por cima. atendeaioh usa exatamente essa regra no CTA.
+6. **branco sobre `green-600` ~2,9:1 — reprovado.** hover do botão verde mantém ink.
+7. **cor nunca é o único sinal** — todo estado tem texto ou ícone junto.
+8. **assinatura obrigatória:** toda peça termina com `by lions intelligence` em letras miúdas.
+9. **sem gradiente arco-íris, emoji decorativo, stock photo tech genérica, ícone de lâmpada/cérebro/robô, nem "powered by AI" visível.**
+
+---
+
+## logo, símbolo e favicon
+
+não moram aqui. a marca tem pasta própria:
+
+```
+assets-marca-lions/lions-intelligence-premium-lx-kit/
+```
+
+**divisão de responsabilidade:** o kit de marca cuida do logo; este design system cuida da interface.
 
 ---
 
@@ -61,70 +79,84 @@ o dourado `#C9A84C` foi **aposentado em 25.07.2026** e não é usado em lugar ne
 
 ```
 lions-design-system/
-├── README.md                        ← este arquivo
+├── index.html                       ← capa da galeria pública
+├── README.md
 ├── tokens/
-│   ├── tokens-lions.css             ← variáveis css — importe isto em qualquer web
-│   ├── tokens-lions.json            ← leitura por máquina, ia e pipeline de build
-│   ├── tailwind.lions.js            ← preset tailwind para next/react
-│   └── tekhelet.css                 ← paleta prime / modo noturno
+│   ├── tokens-lions.css             ← 360 — importe em qualquer web
+│   ├── tokens-lions.json            ← máquina / ia / build
+│   ├── tema-atendeaioh.css          ← overlay semântico do CRM
+│   ├── tekhelet.css                 ← pele prime
+│   └── tailwind.lions.js            ← preset next/react (sem ouro)
 ├── componentes/
-│   └── componentes.html             ← biblioteca canônica, nos dois temas
-└── referencias/
-    ├── produto-pastoria-leitura.html    ← produto real na 360 + noturno tekhelet
-    ├── paleta-prime-tekhelet.html       ← especificação completa da pele prime
-    └── documento-papel-timbrado.html    ← documento institucional em papel timbrado
+│   └── componentes.html             ← biblioteca, três peles
+├── referencias/
+├── docs/CONTRASTE.md
+└── scripts/check-tokens.sh
 ```
 
 ---
 
 ## como aplicar
 
-**projeto web novo**
+**projeto web novo (360)**
 ```css
 @import url('lions-design-system/tokens/tokens-lions.css');
 .cta { background: var(--color-primary); color: var(--color-on-primary); }
 ```
 
-**projeto tailwind (next / react / vite)**
+**CRM atendeaí,oh**
+```css
+@import url('lions-design-system/tokens/tokens-lions.css');
+@import url('lions-design-system/tokens/tema-atendeaioh.css');
+/* <html data-tema="atendeaioh"> */
+```
+
+**peça prime**
+```css
+@import url('lions-design-system/tokens/tokens-lions.css');
+@import url('lions-design-system/tokens/tekhelet.css');
+/* <html data-tema="tekhelet"> */
+```
+
+**tailwind**
 ```js
-// tailwind.config.js
 module.exports = {
   presets: [require('./lions-design-system/tokens/tailwind.lions.js')],
   content: [/* ... */],
 }
 ```
 
-**modo noturno / peça prime**
-```css
-@import url('lions-design-system/tokens/tekhelet.css');
-/* comute por atributo: <html data-tema="noite"> */
-```
-
 ---
 
 ## componentes canônicos
 
-botão (4 variantes × 3 tamanhos × 5 estados) · campo e formulário · select · badge · card · card nobre · kpi · tabela · barra de progresso · abas · avisos · toast · esqueleto de carregamento · estado vazio · cabeçalho · rodapé · escala tipográfica.
+botão (4 variantes × 3 tamanhos × 5 estados) · campo e formulário · select · badge · card · card nobre · kpi · tabela · barra de progresso · abas · avisos · toast · esqueleto · estado vazio · cabeçalho · rodapé · modal · hero · escala tipográfica.
 
-todos em `componentes/componentes.html`, funcionando nos dois temas. **se o que você precisa não está lá, avise antes de desenhar do zero** — componente novo entra na biblioteca, não no projeto.
+todos em `componentes/componentes.html`. **se o que você precisa não está lá, avise antes de desenhar do zero.**
 
 ---
 
-## acessibilidade — contrastes medidos, não estimados
+## acessibilidade — contrastes medidos
+
+ver `docs/CONTRASTE.md`. resumo 360:
 
 | par | contraste | veredito |
 |---|---|---|
 | `ink-950` sobre branco | 17,9:1 | AAA |
-| `ink-700` sobre branco | 13,2:1 | AAA |
 | `blue-500` sobre branco | 9,3:1 | AAA |
 | branco sobre `blue-500` | 9,3:1 | AAA |
-| `ink-500` sobre branco | 4,8:1 | AA |
-| `green-500` sobre branco | 1,9:1 | **reprovado para texto** |
-| `yellow-500` sobre branco | 1,7:1 | **reprovado para texto** |
+| `ink-950` sobre `green-500` | fill ok | CTA atendeaioh |
+| `green-500` sobre branco (texto) | 1,9:1 | **reprovado** |
+| branco sobre `green-600` | ~2,9:1 | **reprovado** |
 
-tema noturno (tekhelet, fundo `#001852`): texto `#F5F3EE` 15,1:1 · corpo `#D6DEF5` 12,5:1 · `blue-300` 7,3:1 · `blue-400` 3,6:1 (só texto grande) · `blue-500` 1,8:1 (**nunca texto**).
+produtos com público 55+ (pastor.ia) devem oferecer controle de tamanho de texto visível.
 
-produtos com público 55+ (pastor.ia, por exemplo) devem oferecer controle de tamanho de texto visível na interface, não escondido em ajustes.
+---
+
+## publicação
+
+galeria: `https://preview.lionsintelligence.com.br/design-system/`
+nunca em `spectrumxai.com/<pasta>/`.
 
 ---
 

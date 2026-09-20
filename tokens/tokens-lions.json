@@ -78,6 +78,10 @@
       "500": "#1A2638",
       "700": "#0F1828"
     },
+    "danger": {
+      "descricao": "erro, destrutivo, risco. primitivo — nao hex solto na semantica.",
+      "brand": "#DC2626"
+    },
     "gold_aposentado": {
       "descricao": "APOSENTADO em 25.07.2026. era a cor do leao dourado; o leao virou branco e azul. nao usar em lugar nenhum — fica so como registro historico.",
       "valor": "#C9A84C"
@@ -101,15 +105,39 @@
     "accent": "yellow.500",
     "success": "green.500",
     "warning": "yellow.500",
-    "danger": "#DC2626",
+    "danger": "danger.brand",
     "info": "blue.400",
     "link": "blue.600"
   },
+  "peles": {
+    "360": {
+      "uso": "institucional. site, app, dashboard, proposta, papel timbrado.",
+      "primary": "blue.500",
+      "on-primary": "white",
+      "display": "Poppins",
+      "cta": "azul. verde nunca e CTA nesta pele."
+    },
+    "atendeaioh": {
+      "uso": "tema de produto CRM WhatsApp. mesma rampa, aliases diferentes.",
+      "primary": "green.500",
+      "on-primary": "ink.950",
+      "display": "Bricolage Grotesque",
+      "cta": "verde como preenchimento com texto ink. azul so marca / botao .btn-blue.",
+      "nota": "nao substitui a 360. nao misturar na mesma tela."
+    },
+    "tekhelet": {
+      "uso": "prime / leitura. dossie, laudo, pitch.",
+      "fundo": "#020814",
+      "display": "Jost 200/300",
+      "nota": "nao e a 360 invertida. nao usar #001852 como fundo tekhelet."
+    }
+  },
   "tipografia": {
-    "display": "Poppins 700/800",
+    "360_display": "Poppins 700/800",
+    "atendeaioh_display": "Bricolage Grotesque 600/700/800",
+    "tekhelet_display": "Jost 200/300",
     "body": "Inter 400/500/600",
-    "mono": "JetBrains Mono 400/500",
-    "nota": "a v2 troca cor, nao fonte. a tipografia lions segue a mesma da v1."
+    "mono": "JetBrains Mono 400/500"
   },
   "aposentado": {
     "descricao": "paleta lions v1 (2026-04 a 2026-07-25). proibida em codigo novo. onde aparecer em codigo vivo, migrar.",
@@ -138,13 +166,13 @@
   },
   "simbolo": {
     "descricao": "leao de ia da tribo de juda — branco e azul desde 25.07.2026. escolher pelo fundo.",
-    "claro": "assets-marca-lions/leao-lions-azul.png",
-    "escuro": "assets-marca-lions/leao-lions-branco.png",
+    "claro": "assets-marca-lions/lions-intelligence-premium-lx-kit/simbolo-premium-azul.png",
+    "escuro": "assets-marca-lions/lions-intelligence-premium-lx-kit/simbolo-premium-branco.png",
     "favicons": [
-      "assets-marca-lions/leao-favicon-azul.ico",
-      "assets-marca-lions/leao-favicon-32-azul.png",
-      "assets-marca-lions/leao-favicon-180-azul.png",
-      "assets-marca-lions/leao-favicon-192-azul.png"
+      "assets-marca-lions/lions-intelligence-premium-lx-kit/lions-intelligence-favicon.ico",
+      "assets-marca-lions/lions-intelligence-premium-lx-kit/lions-intelligence-favicon-32.png",
+      "assets-marca-lions/lions-intelligence-premium-lx-kit/lions-intelligence-apple-touch-180.png",
+      "assets-marca-lions/lions-intelligence-premium-lx-kit/lions-intelligence-pwa-192.png"
     ],
     "proibido": "leao dourado (arquivado em assets-marca-lions/_arquivo-dourado/), leao ciano, leao desenhado a mao, versao branca sobre fundo claro"
   }

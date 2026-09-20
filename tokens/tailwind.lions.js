@@ -1,32 +1,28 @@
-/** LIONS INTELLIGENCE — preset tailwind oficial · v2.0 · padrao 360
+/** LIONS INTELLIGENCE — preset tailwind oficial · v2.1 · padrao 360
  *  uso em projeto next/react:
- *    // tailwind.config.js
- *    module.exports = { presets: [require('../identidade-lions/tailwind.lions.js')], content: [...] }
+ *    module.exports = { presets: [require('./lions-design-system/tokens/tailwind.lions.js')], content: [...] }
+ *  ouro aposentado nao entra. pele atendeaioh e tekhelet sao CSS (data-tema), nao este preset.
  *  @type {import('tailwindcss').Config}
  */
 module.exports = {
   theme: {
     extend: {
       colors: {
-        // primaria — azul da bandeira de israel
         blue: {
           50: '#F0F4FF', 100: '#DBE6FF', 200: '#B8CDFF', 300: '#85A9FF', 400: '#2969FF',
           500: '#0038B8', 600: '#002F9E', 700: '#002885', 800: '#00206B', 900: '#001852',
           DEFAULT: '#0038B8',
         },
-        // secundaria — sucesso / whatsapp
         green: {
           50: '#F0FDF4', 100: '#DCFCE7', 200: '#BBF7D0', 300: '#86EFAC', 400: '#4ADE80',
           500: '#25D366', 600: '#1FAE54', 700: '#128C7E', 800: '#166534', 900: '#14532D',
           DEFAULT: '#25D366',
         },
-        // acento — destaque raro
         yellow: {
           50: '#FEFCE8', 100: '#FEF9C3', 200: '#FEF08A', 300: '#FDE047', 400: '#FACC15',
           500: '#F5C518', 600: '#CA8A04', 700: '#A16207', 800: '#854D0E', 900: '#713F12',
           DEFAULT: '#F5C518',
         },
-        // neutros
         ink: {
           50: '#F8F9FA', 100: '#F1F3F4', 200: '#E2E4E7', 300: '#C8CCD0', 400: '#9CA1A6',
           500: '#6B7280', 600: '#4B5359', 700: '#2A3138', 800: '#1F252B', 900: '#161B20',
@@ -34,8 +30,14 @@ module.exports = {
         },
         paper: { DEFAULT: '#F7F5F0', soft: '#EFEBE0', line: '#E5E1D8' },
         navy:  { 500: '#1A2638', 700: '#0F1828' },
-        // NAO usar em UI — so para casar com o leao dourado (asset)
-        'simbolo-gold': '#C9A84C',
+        danger: { DEFAULT: '#DC2626' },
+        primary: {
+          DEFAULT: '#0038B8',
+          hover: '#002F9E',
+          soft: '#F0F4FF',
+        },
+        bg: { DEFAULT: '#FFFFFF', soft: '#F7F5F0', card: '#FFFFFF', inverse: '#0F1419' },
+        success: { DEFAULT: '#25D366' },
       },
       fontFamily: {
         display: ['Poppins', 'Inter Tight', 'system-ui', 'sans-serif'],

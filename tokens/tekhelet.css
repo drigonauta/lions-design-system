@@ -335,4 +335,45 @@
 .tk-field::placeholder { color: var(--tk-graphite); }
 .tk-field:focus { outline: none; border-color: var(--tk-jewel); box-shadow: var(--tk-focus); }
 
+/* ============ PELE data-tema=tekhelet ============
+   remapeia os aliases 360 para a rampa prime.
+   a galeria usa os mesmos componentes; a spec .tk-* continua valida
+   para peca escrita do zero. fundo e abyss (#020814), nunca #001852. */
+
+html[data-tema="tekhelet"] {
+  color-scheme: dark;
+  --color-bg:            var(--tk-bg);
+  --color-bg-soft:       var(--tk-bg-elevated);
+  --color-bg-card:       var(--tk-bg-card);
+  --color-bg-inverse:    var(--tk-platinum-bright);
+  --color-text:          var(--tk-text);
+  --color-text-soft:     var(--tk-text-soft);
+  --color-text-muted:    var(--tk-steel);
+  --color-text-inverse:  var(--tk-abyss);
+  --color-border:        var(--tk-border);
+  --color-border-strong: var(--tk-border-strong);
+  --color-primary:       var(--tk-primary);
+  --color-primary-hover: var(--tk-primary-hover);
+  --color-primary-soft:  var(--tk-surface-2);
+  --color-on-primary:    var(--tk-text-on-blue);
+  --color-link:          var(--tk-text-link);
+  --color-focus-ring:    var(--tk-focus-ring);
+  --color-info:          var(--tk-jewel);
+  --font-display:        var(--tk-font-display);
+  --radius-sm:           var(--tk-radius-sm);
+  --radius-md:           var(--tk-radius);
+  --radius-lg:           var(--tk-radius-md);
+  --radius-pill:         var(--tk-radius);
+  --shadow-sm:           var(--tk-lift-1);
+  --shadow-md:           var(--tk-lift-1);
+  --shadow-lg:           var(--tk-lift-2);
+  --shadow-focus:        var(--tk-focus);
+}
+
+html[data-tema="tekhelet"] body {
+  background: var(--tk-bg);
+  background-image: var(--tk-veil);
+  color: var(--tk-text);
+}
+
 /* by lions intelligence */
